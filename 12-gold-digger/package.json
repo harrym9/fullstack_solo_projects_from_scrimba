@@ -4,7 +4,7 @@
     "description": "A full-stack app for tracking live gold prices and investing in gold",
     "license": "ISC",
     "author": "Gayrat Rahmatulayev",
-    "type": "commonjs",
+    "type": "module",
     "main": "server.js",
     "scripts": {
         "start": "node server.js"
