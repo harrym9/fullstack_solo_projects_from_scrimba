@@ -4,20 +4,29 @@ import { getMimeType } from "./getMimeType.js"
 import { sendResponse } from "./sendResponse.js"
 
 export async function serveStatic(req, res, baseDir) {
+
     const fileName = req.url === "/" ? "index.html" : req.url
     const publicPath = path.join(baseDir, "public", fileName)
     const ext = getMimeType(path.extname(publicPath))
-    const content = await fs.readFile(publicPath)
+
     try {
+        const content = await fs.readFile(publicPath)
         sendResponse(res, 200, ext, content)
-    } catch (err) {
+    }
+    catch (err) {
         if (err.code === "ENOENT") {
-            const content = await fs.readFile(baseDir, "404.html")
-            sendResponse(res, 200, "text/html", content)
+            const content = path.join(baseDir, "404.html")
+            return sendResponse(res, 404, "text/html", content)
         }
         else {
-            sendResponse(res, 505, "text/html", `Something went wrong! Error is: ${err} `)
+            return sendResponse(
+                res,
+                500,
+                " text/html",
+                `<html><h1>Something went wrong! Error is: ${err}</h1></html>`
+            )
         }
     }
+
 }
 
