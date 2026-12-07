@@ -1,4 +1,4 @@
-export function getMimeType(filename) {
+export function getMimeType(ext) {
     const mimeMap = {
         // Web & Data
         html: 'text/html',
@@ -43,6 +43,5 @@ export function getMimeType(filename) {
         gz: 'application/gzip'
     };
 
-    const ext = filename.split('.').pop().toLowerCase();
-    return mimeMap[ext] || 'text/html';
+    return mimeMap[ext.toLowerCase().replace(".", "")] || 'text/html';
 }
